@@ -1,0 +1,19 @@
+# This folder lives inside a GitHub Pages repo — keep large media and tool output out of git.
+*.mp4
+*.mov
+*.MOV
+*.m4a
+*.mp3
+*.wav
+*.webm
+*.mkv
+
+downloads/
+exports/
+work/
+transcripts/
+
+motion/node_modules/
+motion/.hyperframes/
+motion/renders/
+motion/output/

@@ -1,0 +1,271 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; pointer-events: none; font-family: "Montserrat", sans-serif; }
+    .dot { display:inline-block; width:18px; height:18px; border-radius:50%; background:#1ed760; margin-right:14px; vertical-align:middle; }
+    .hook { position:absolute; left:0; width:1080px; top:300px; text-align:center; }
+    .kicker { display:inline-block; background:#000; color:#fff; font-weight:800; font-size:34px; letter-spacing:.08em;
+      padding:12px 26px; border-radius:40px; margin-bottom:22px; text-transform:uppercase; }
+    .hook-line { margin:6px 0; }
+    .hook-line span { display:inline-block; background:#fff; color:#000; font-weight:900; font-size:76px; line-height:1.05;
+      padding:10px 26px 14px; letter-spacing:-0.02em; text-transform:uppercase; box-shadow: 0 10px 30px rgba(0,0,0,.35); }
+    .hook-line.green span { background:#1ed760; color:#000; }
+    .tag { position:absolute; left:120px; top:300px; background:rgba(0,0,0,.82); color:#fff; font-weight:800; font-size:30px;
+      letter-spacing:.06em; padding:12px 24px; border-radius:36px; text-transform:uppercase; opacity:0; }
+    .prog { position:absolute; left:0; top:0; width:1080px; height:10px; background:#1ed760; transform-origin:0 50%; }
+    .chapter { position:absolute; left:120px; top:290px; visibility:hidden; }
+    .ch-sub { display:inline-block; margin-top:10px; background:rgba(0,0,0,.82); color:#fff; font-weight:700; font-size:34px;
+      padding:10px 20px; max-width:780px; line-height:1.2; }
+    .ch-num { display:inline-block; background:#1ed760; color:#000; font-weight:900; font-size:34px; padding:8px 18px; }
+    .ch-title { background:#fff; color:#000; font-weight:900; font-size:58px; padding:10px 22px 14px; text-transform:uppercase;
+      letter-spacing:-0.01em; box-shadow:0 10px 30px rgba(0,0,0,.35); max-width:780px; }
+    .lt { position:absolute; left:120px; top:880px; display:flex; align-items:stretch; visibility:hidden; }
+    .lt-bar { width:14px; background:#1ed760; transform-origin:50% 100%; }
+    .lt-body { background:rgba(0,0,0,.86); padding:16px 28px 18px; }
+    .lt-name { color:#fff; font-weight:900; font-size:52px; letter-spacing:-0.01em; text-transform:uppercase; }
+    .lt-sub { color:#1ed760; font-weight:700; font-size:32px; margin-top:4px; }
+    .stat { position:absolute; left:0; width:1080px; top:700px; text-align:center; visibility:hidden; }
+    .st-inner { display:inline-block; background:#1ed760; color:#000; padding:18px 36px 22px; border-radius:22px;
+      box-shadow:0 16px 40px rgba(0,0,0,.45); max-width:760px; }
+    .st-label { font-weight:800; font-size:32px; text-transform:uppercase; letter-spacing:.05em; }
+    .st-big { font-weight:900; font-size:76px; line-height:1; letter-spacing:-0.02em; text-transform:uppercase; }
+    .outro { position:absolute; inset:0; background:rgba(10,10,10,.88); visibility:hidden; text-align:center; }
+    .outro-l1 { position:absolute; left:0; width:1080px; top:520px; color:#1ed760; font-weight:800; font-size:40px; letter-spacing:.08em; text-transform:uppercase; }
+    .outro-l2 { position:absolute; left:120px; width:840px; top:600px; color:#fff; font-weight:900; font-size:88px; line-height:1.02; text-transform:uppercase; letter-spacing:-0.02em; }
+    .outro-l3 { position:absolute; left:0; width:1080px; top:840px; text-align:center; }
+    .outro-l3 span { display:inline-block; background:#1ed760; color:#000; font-weight:800; font-size:38px; padding:16px 30px; border-radius:40px; }
+  </style>
+  <div id="root" data-composition-id="graphics" data-width="1080" data-height="1920">
+    <div id="hook" class="hook">
+      <div id="hook-kicker" class="kicker"><span class="dot"></span>Spotify Wrapped 2026</div>
+      <div id="hook-l1" class="hook-line"><span>We asked people</span></div>
+      <div id="hook-l2" class="hook-line green"><span>what theirs said</span></div>
+    </div>
+    <div id="tag" class="tag"><span class="dot"></span>Spotify Wrapped 2026</div>
+    <div id="prog" class="prog"></div>
+    <div id="ch0" class="chapter"><div class="ch-num">01</div><div class="ch-title">The top picks</div><div class="ch-sub">Who people played most</div></div>
+    <div id="ch1" class="chapter"><div class="ch-num">02</div><div class="ch-title">The superfans</div><div class="ch-sub">Ranked against other fans</div></div>
+    <div id="ch2" class="chapter"><div class="ch-num">03</div><div class="ch-title">Listening age</div><div class="ch-sub">Wrapped&#x27;s guess at your age</div></div>
+    <div id="ch3" class="chapter"><div class="ch-num">04</div><div class="ch-title">The minutes</div><div class="ch-sub">How long people listened</div></div>
+    <div id="st0_0" class="stat" style="top:400px"><div class="st-inner"><div class="st-label">Listening age</div><div class="st-big">43</div></div></div>
+    <div id="st2_0" class="stat" style="top:420px"><div class="st-inner"><div class="st-label">Top song</div><div class="st-big">Midnight Blue</div></div></div>
+    <div id="st3_0" class="stat" style="top:420px"><div class="st-inner"><div class="st-label">Dua Lipa fan</div><div class="st-big">Top 3%</div></div></div>
+    <div id="st4_0" class="stat" style="top:760px"><div class="st-inner"><div class="st-label">Top artist</div><div class="st-big">Hozier</div></div></div>
+    <div id="st4_1" class="stat" style="top:760px"><div class="st-inner"><div class="st-label">Top song</div><div class="st-big">In My Dreams</div></div></div>
+    <div id="st5_0" class="stat" style="top:740px"><div class="st-inner"><div class="st-label">Top artist</div><div class="st-big">Drake</div></div></div>
+    <div id="st6_0" class="stat" style="top:740px"><div class="st-inner"><div class="st-label">Drake listeners</div><div class="st-big">Top 9%</div></div></div>
+    <div id="st8_0" class="stat" style="top:760px"><div class="st-inner"><div class="st-label">Top artist</div><div class="st-big">Chris Brown</div></div></div>
+    <div id="st9_0" class="stat" style="top:760px"><div class="st-inner"><div class="st-label">Chris Brown fan</div><div class="st-big">Top 0.5%</div></div></div>
+    <div id="st10_0" class="stat" style="top:720px"><div class="st-inner"><div class="st-label">Top artist</div><div class="st-big">Pink Floyd</div></div></div>
+    <div id="lt11" class="lt" style="top:1000px"><div class="lt-bar"></div><div class="lt-body"><div class="lt-name">Alex Fernando</div></div></div>
+    <div id="st12_0" class="stat" style="top:770px"><div class="st-inner"><div class="st-label">George Ezra fan</div><div class="st-big">Top 0.05%</div></div></div>
+    <div id="lt13" class="lt" style="top:900px"><div class="lt-bar"></div><div class="lt-body"><div class="lt-name">Ethan Rask</div><div class="lt-sub">Junior, College of Journalism</div></div></div>
+    <div id="st14_0" class="stat" style="top:840px"><div class="st-inner"><div class="st-label">Remi Wolf fan</div><div class="st-big">Top 0.7%</div></div></div>
+    <div id="st15_0" class="stat" style="top:700px"><div class="st-inner"><div class="st-label">Top artist</div><div class="st-big">ANOTR</div></div></div>
+    <div id="st17_0" class="stat" style="top:700px"><div class="st-inner"><div class="st-label">ANOTR fan</div><div class="st-big">Top 0.1%</div></div></div>
+    <div id="lt18" class="lt" style="top:980px"><div class="lt-bar"></div><div class="lt-body"><div class="lt-name">Jalen</div></div></div>
+    <div id="st18_0" class="stat" style="top:700px"><div class="st-inner"><div class="st-label">Top 0.1% of listeners?</div><div class="st-big">Dijon</div></div></div>
+    <div id="st19_0" class="stat" style="top:400px"><div class="st-inner"><div class="st-label">Noah Kahan fan</div><div class="st-big">Top 3%</div></div></div>
+    <div id="st20_0" class="stat" style="top:400px"><div class="st-inner"><div class="st-label">My Brother, My Brother and Me</div><div class="st-big">Top 7%</div></div></div>
+    <div id="lt21" class="lt" style="top:900px"><div class="lt-bar"></div><div class="lt-body"><div class="lt-name">Effie</div><div class="lt-sub">Biology &amp; psychology senior</div></div></div>
+    <div id="st22_0" class="stat" style="top:790px"><div class="st-inner"><div class="st-label">Mystical ambience</div><div class="st-big">Top 10%</div></div></div>
+    <div id="st23_0" class="stat" style="top:840px"><div class="st-inner"><div class="st-label">Listening age</div><div class="st-big">23 → 25</div></div></div>
+    <div id="st24_0" class="stat" style="top:700px"><div class="st-inner"><div class="st-label">Listening age</div><div class="st-big">73</div></div></div>
+    <div id="st26_0" class="stat" style="top:700px"><div class="st-inner"><div class="st-label">Spotify age</div><div class="st-big">72</div></div></div>
+    <div id="lt27" class="lt" style="top:900px"><div class="lt-bar"></div><div class="lt-body"><div class="lt-name">Richard Wilson</div></div></div>
+    <div id="st27_0" class="stat" style="top:820px"><div class="st-inner"><div class="st-label">Minutes listened</div><div class="st-big">28,253</div></div></div>
+    <div id="st27_1" class="stat" style="top:820px"><div class="st-inner"><div class="st-label">Of all listeners</div><div class="st-big">Top 12%</div></div></div>
+    <div id="st28_0" class="stat" style="top:720px"><div class="st-inner"><div class="st-label">Genres</div><div class="st-big">200</div></div></div>
+    <div id="lt29" class="lt" style="top:900px"><div class="lt-bar"></div><div class="lt-body"><div class="lt-name">Max Simonson</div></div></div>
+    <div id="st31_0" class="stat" style="top:915px"><div class="st-inner"><div class="st-label">Top artist</div><div class="st-big">Zach Bryan</div></div></div>
+    <div id="st31_1" class="stat" style="top:915px"><div class="st-inner"><div class="st-label">Minutes listened</div><div class="st-big">44,182</div></div></div>
+    <div id="outro" class="outro">
+      <div id="outro-l1" class="outro-l1">Spotify Wrapped 2026</div>
+      <div id="outro-l2" class="outro-l2">What did yours say?</div>
+      <div id="outro-l3" class="outro-l3"><span>Drop your top artist in the comments</span></div>
+    </div>
+  </div>
+  <script>
+  const tl = gsap.timeline({ paused: true });
+  tl.fromTo("#hook-kicker", {opacity:1, y:-12}, {opacity:1, y:0, duration:0.3, ease:"power3.out"}, 0);
+  tl.fromTo("#hook-l1", {opacity:1, scale:1.1}, {opacity:1, scale:1, duration:0.35, ease:"back.out(2)"}, 0);
+  tl.fromTo("#hook-l2", {opacity:1, scale:1.1}, {opacity:1, scale:1, duration:0.35, ease:"back.out(2)"}, 0.08);
+  tl.to("#hook", {opacity:0, y:-30, duration:0.25, ease:"power2.in"}, 3.15);
+  tl.set("#hook", {visibility:"hidden"}, 3.4);
+  tl.fromTo("#tag", {opacity:0, x:-40}, {opacity:1, x:0, duration:0.35, ease:"power3.out"}, 3.4);
+  tl.to("#tag", {opacity:0, duration:0.15}, 5.050);
+  tl.to("#tag", {opacity:1, duration:0.25}, 8.200);
+  tl.to("#tag", {opacity:0, duration:0.15}, 34.583);
+  tl.to("#tag", {opacity:1, duration:0.25}, 37.433);
+  tl.to("#tag", {opacity:0, duration:0.15}, 75.783);
+  tl.to("#tag", {opacity:1, duration:0.25}, 78.933);
+  tl.to("#tag", {opacity:0, duration:0.15}, 90.783);
+  tl.to("#tag", {opacity:1, duration:0.25}, 93.933);
+  tl.to("#tag", {opacity:0, duration:0.2}, 110.933);
+  tl.fromTo("#prog", {scaleX:0}, {scaleX:1, duration:114.933, ease:"none"}, 0);
+  tl.set("#ch0", {visibility:"visible"}, 5.2);
+  tl.fromTo("#ch0 .ch-num", {opacity:0, x:-60}, {opacity:1, x:0, duration:0.25, ease:"power3.out"}, 5.2);
+  tl.fromTo("#ch0 .ch-title", {opacity:0, x:-60}, {opacity:1, x:0, duration:0.3, ease:"power3.out"}, 5.260);
+  tl.fromTo("#ch0 .ch-sub", {opacity:0, y:12}, {opacity:1, y:0, duration:0.3, ease:"power3.out"}, 5.500);
+  tl.to("#ch0", {opacity:0, x:40, duration:0.25, ease:"power2.in"}, 7.950);
+  tl.set("#ch0", {visibility:"hidden"}, 8.200);
+  tl.set("#ch1", {visibility:"visible"}, 34.733);
+  tl.fromTo("#ch1 .ch-num", {opacity:0, x:-60}, {opacity:1, x:0, duration:0.25, ease:"power3.out"}, 34.733);
+  tl.fromTo("#ch1 .ch-title", {opacity:0, x:-60}, {opacity:1, x:0, duration:0.3, ease:"power3.out"}, 34.793);
+  tl.fromTo("#ch1 .ch-sub", {opacity:0, y:12}, {opacity:1, y:0, duration:0.3, ease:"power3.out"}, 35.033);
+  tl.to("#ch1", {opacity:0, x:40, duration:0.25, ease:"power2.in"}, 37.183);
+  tl.set("#ch1", {visibility:"hidden"}, 37.433);
+  tl.set("#ch2", {visibility:"visible"}, 75.933);
+  tl.fromTo("#ch2 .ch-num", {opacity:0, x:-60}, {opacity:1, x:0, duration:0.25, ease:"power3.out"}, 75.933);
+  tl.fromTo("#ch2 .ch-title", {opacity:0, x:-60}, {opacity:1, x:0, duration:0.3, ease:"power3.out"}, 75.993);
+  tl.fromTo("#ch2 .ch-sub", {opacity:0, y:12}, {opacity:1, y:0, duration:0.3, ease:"power3.out"}, 76.233);
+  tl.to("#ch2", {opacity:0, x:40, duration:0.25, ease:"power2.in"}, 78.683);
+  tl.set("#ch2", {visibility:"hidden"}, 78.933);
+  tl.set("#ch3", {visibility:"visible"}, 90.933);
+  tl.fromTo("#ch3 .ch-num", {opacity:0, x:-60}, {opacity:1, x:0, duration:0.25, ease:"power3.out"}, 90.933);
+  tl.fromTo("#ch3 .ch-title", {opacity:0, x:-60}, {opacity:1, x:0, duration:0.3, ease:"power3.out"}, 90.993);
+  tl.fromTo("#ch3 .ch-sub", {opacity:0, y:12}, {opacity:1, y:0, duration:0.3, ease:"power3.out"}, 91.233);
+  tl.to("#ch3", {opacity:0, x:40, duration:0.25, ease:"power2.in"}, 93.683);
+  tl.set("#ch3", {visibility:"hidden"}, 93.933);
+  tl.set("#st0_0", {visibility:"visible"}, 3.800);
+  tl.fromTo("#st0_0 .st-inner", {opacity:0, scale:0.6, rotation:-6}, {opacity:1, scale:1, rotation:-2, duration:0.35, ease:"back.out(2.2)"}, 3.800);
+  tl.to("#st0_0 .st-inner", {opacity:0, scale:0.9, duration:0.2, ease:"power2.in"}, 4.950);
+  tl.set("#st0_0", {visibility:"hidden"}, 5.150);
+  tl.set("#st2_0", {visibility:"visible"}, 8.213);
+  tl.fromTo("#st2_0 .st-inner", {opacity:0, scale:0.6, rotation:-6}, {opacity:1, scale:1, rotation:-2, duration:0.35, ease:"back.out(2.2)"}, 8.213);
+  tl.to("#st2_0 .st-inner", {opacity:0, scale:0.9, duration:0.2, ease:"power2.in"}, 10.613);
+  tl.set("#st2_0", {visibility:"hidden"}, 10.813);
+  tl.set("#st3_0", {visibility:"visible"}, 12.067);
+  tl.fromTo("#st3_0 .st-inner", {opacity:0, scale:0.6, rotation:-6}, {opacity:1, scale:1, rotation:-2, duration:0.35, ease:"back.out(2.2)"}, 12.067);
+  tl.to("#st3_0 .st-inner", {opacity:0, scale:0.9, duration:0.2, ease:"power2.in"}, 13.717);
+  tl.set("#st3_0", {visibility:"hidden"}, 13.917);
+  tl.set("#st4_0", {visibility:"visible"}, 15.067);
+  tl.fromTo("#st4_0 .st-inner", {opacity:0, scale:0.6, rotation:-6}, {opacity:1, scale:1, rotation:-2, duration:0.35, ease:"back.out(2.2)"}, 15.067);
+  tl.to("#st4_0 .st-inner", {opacity:0, scale:0.9, duration:0.2, ease:"power2.in"}, 17.267);
+  tl.set("#st4_0", {visibility:"hidden"}, 17.467);
+  tl.set("#st4_1", {visibility:"visible"}, 18.767);
+  tl.fromTo("#st4_1 .st-inner", {opacity:0, scale:0.6, rotation:-6}, {opacity:1, scale:1, rotation:-2, duration:0.35, ease:"back.out(2.2)"}, 18.767);
+  tl.to("#st4_1 .st-inner", {opacity:0, scale:0.9, duration:0.2, ease:"power2.in"}, 20.583);
+  tl.set("#st4_1", {visibility:"hidden"}, 20.783);
+  tl.set("#st5_0", {visibility:"visible"}, 22.783);
+  tl.fromTo("#st5_0 .st-inner", {opacity:0, scale:0.6, rotation:-6}, {opacity:1, scale:1, rotation:-2, duration:0.35, ease:"back.out(2.2)"}, 22.783);
+  tl.to("#st5_0 .st-inner", {opacity:0, scale:0.9, duration:0.2, ease:"power2.in"}, 23.250);
+  tl.set("#st5_0", {visibility:"hidden"}, 23.450);
+  tl.set("#st6_0", {visibility:"visible"}, 23.550);
+  tl.fromTo("#st6_0 .st-inner", {opacity:0, scale:0.6, rotation:-6}, {opacity:1, scale:1, rotation:-2, duration:0.35, ease:"back.out(2.2)"}, 23.550);
+  tl.to("#st6_0 .st-inner", {opacity:0, scale:0.9, duration:0.2, ease:"power2.in"}, 24.383);
+  tl.set("#st6_0", {visibility:"hidden"}, 24.583);
+  tl.set("#st8_0", {visibility:"visible"}, 29.117);
+  tl.fromTo("#st8_0 .st-inner", {opacity:0, scale:0.6, rotation:-6}, {opacity:1, scale:1, rotation:-2, duration:0.35, ease:"back.out(2.2)"}, 29.117);
+  tl.to("#st8_0 .st-inner", {opacity:0, scale:0.9, duration:0.2, ease:"power2.in"}, 30.317);
+  tl.set("#st8_0", {visibility:"hidden"}, 30.517);
+  tl.set("#st9_0", {visibility:"visible"}, 30.917);
+  tl.fromTo("#st9_0 .st-inner", {opacity:0, scale:0.6, rotation:-6}, {opacity:1, scale:1, rotation:-2, duration:0.35, ease:"back.out(2.2)"}, 30.917);
+  tl.to("#st9_0 .st-inner", {opacity:0, scale:0.9, duration:0.2, ease:"power2.in"}, 32.517);
+  tl.set("#st9_0", {visibility:"hidden"}, 32.717);
+  tl.set("#st10_0", {visibility:"visible"}, 33.717);
+  tl.fromTo("#st10_0 .st-inner", {opacity:0, scale:0.6, rotation:-6}, {opacity:1, scale:1, rotation:-2, duration:0.35, ease:"back.out(2.2)"}, 33.717);
+  tl.to("#st10_0 .st-inner", {opacity:0, scale:0.9, duration:0.2, ease:"power2.in"}, 34.483);
+  tl.set("#st10_0", {visibility:"hidden"}, 34.683);
+  tl.set("#lt11", {visibility:"visible"}, 34.983);
+  tl.fromTo("#lt11 .lt-bar", {scaleY:0}, {scaleY:1, duration:0.25, ease:"power3.out"}, 34.983);
+  tl.fromTo("#lt11 .lt-body", {opacity:0, x:-30}, {opacity:1, x:0, duration:0.35, ease:"power3.out"}, 35.063);
+  tl.to("#lt11", {opacity:0, duration:0.25, ease:"power2.in"}, 37.533);
+  tl.set("#lt11", {visibility:"hidden"}, 37.783);
+  tl.set("#st12_0", {visibility:"visible"}, 36.617);
+  tl.fromTo("#st12_0 .st-inner", {opacity:0, scale:0.6, rotation:-6}, {opacity:1, scale:1, rotation:-2, duration:0.35, ease:"back.out(2.2)"}, 36.617);
+  tl.to("#st12_0 .st-inner", {opacity:0, scale:0.9, duration:0.2, ease:"power2.in"}, 37.817);
+  tl.set("#st12_0", {visibility:"hidden"}, 38.017);
+  tl.set("#lt13", {visibility:"visible"}, 38.317);
+  tl.fromTo("#lt13 .lt-bar", {scaleY:0}, {scaleY:1, duration:0.25, ease:"power3.out"}, 38.317);
+  tl.fromTo("#lt13 .lt-body", {opacity:0, x:-30}, {opacity:1, x:0, duration:0.35, ease:"power3.out"}, 38.397);
+  tl.to("#lt13", {opacity:0, duration:0.25, ease:"power2.in"}, 41.267);
+  tl.set("#lt13", {visibility:"hidden"}, 41.517);
+  tl.set("#st14_0", {visibility:"visible"}, 42.533);
+  tl.fromTo("#st14_0 .st-inner", {opacity:0, scale:0.6, rotation:-6}, {opacity:1, scale:1, rotation:-2, duration:0.35, ease:"back.out(2.2)"}, 42.533);
+  tl.to("#st14_0 .st-inner", {opacity:0, scale:0.9, duration:0.2, ease:"power2.in"}, 44.933);
+  tl.set("#st14_0", {visibility:"hidden"}, 45.133);
+  tl.set("#st15_0", {visibility:"visible"}, 45.480);
+  tl.fromTo("#st15_0 .st-inner", {opacity:0, scale:0.6, rotation:-6}, {opacity:1, scale:1, rotation:-2, duration:0.35, ease:"back.out(2.2)"}, 45.480);
+  tl.to("#st15_0 .st-inner", {opacity:0, scale:0.9, duration:0.2, ease:"power2.in"}, 48.880);
+  tl.set("#st15_0", {visibility:"hidden"}, 49.080);
+  tl.set("#st17_0", {visibility:"visible"}, 49.583);
+  tl.fromTo("#st17_0 .st-inner", {opacity:0, scale:0.6, rotation:-6}, {opacity:1, scale:1, rotation:-2, duration:0.35, ease:"back.out(2.2)"}, 49.583);
+  tl.to("#st17_0 .st-inner", {opacity:0, scale:0.9, duration:0.2, ease:"power2.in"}, 51.983);
+  tl.set("#st17_0", {visibility:"hidden"}, 52.183);
+  tl.set("#lt18", {visibility:"visible"}, 53.250);
+  tl.fromTo("#lt18 .lt-bar", {scaleY:0}, {scaleY:1, duration:0.25, ease:"power3.out"}, 53.250);
+  tl.fromTo("#lt18 .lt-body", {opacity:0, x:-30}, {opacity:1, x:0, duration:0.35, ease:"power3.out"}, 53.330);
+  tl.to("#lt18", {opacity:0, duration:0.25, ease:"power2.in"}, 56.000);
+  tl.set("#lt18", {visibility:"hidden"}, 56.250);
+  tl.set("#st18_0", {visibility:"visible"}, 53.300);
+  tl.fromTo("#st18_0 .st-inner", {opacity:0, scale:0.6, rotation:-6}, {opacity:1, scale:1, rotation:-2, duration:0.35, ease:"back.out(2.2)"}, 53.300);
+  tl.to("#st18_0 .st-inner", {opacity:0, scale:0.9, duration:0.2, ease:"power2.in"}, 56.100);
+  tl.set("#st18_0", {visibility:"hidden"}, 56.300);
+  tl.set("#st19_0", {visibility:"visible"}, 60.267);
+  tl.fromTo("#st19_0 .st-inner", {opacity:0, scale:0.6, rotation:-6}, {opacity:1, scale:1, rotation:-2, duration:0.35, ease:"back.out(2.2)"}, 60.267);
+  tl.to("#st19_0 .st-inner", {opacity:0, scale:0.9, duration:0.2, ease:"power2.in"}, 61.450);
+  tl.set("#st19_0", {visibility:"hidden"}, 61.650);
+  tl.set("#st20_0", {visibility:"visible"}, 63.150);
+  tl.fromTo("#st20_0 .st-inner", {opacity:0, scale:0.6, rotation:-6}, {opacity:1, scale:1, rotation:-2, duration:0.35, ease:"back.out(2.2)"}, 63.150);
+  tl.to("#st20_0 .st-inner", {opacity:0, scale:0.9, duration:0.2, ease:"power2.in"}, 65.950);
+  tl.set("#st20_0", {visibility:"hidden"}, 66.150);
+  tl.set("#lt21", {visibility:"visible"}, 69.250);
+  tl.fromTo("#lt21 .lt-bar", {scaleY:0}, {scaleY:1, duration:0.25, ease:"power3.out"}, 69.250);
+  tl.fromTo("#lt21 .lt-body", {opacity:0, x:-30}, {opacity:1, x:0, duration:0.35, ease:"power3.out"}, 69.330);
+  tl.to("#lt21", {opacity:0, duration:0.25, ease:"power2.in"}, 70.800);
+  tl.set("#lt21", {visibility:"hidden"}, 71.050);
+  tl.set("#st22_0", {visibility:"visible"}, 71.283);
+  tl.fromTo("#st22_0 .st-inner", {opacity:0, scale:0.6, rotation:-6}, {opacity:1, scale:1, rotation:-2, duration:0.35, ease:"back.out(2.2)"}, 71.283);
+  tl.to("#st22_0 .st-inner", {opacity:0, scale:0.9, duration:0.2, ease:"power2.in"}, 74.083);
+  tl.set("#st22_0", {visibility:"hidden"}, 74.283);
+  tl.set("#st23_0", {visibility:"visible"}, 79.483);
+  tl.fromTo("#st23_0 .st-inner", {opacity:0, scale:0.6, rotation:-6}, {opacity:1, scale:1, rotation:-2, duration:0.35, ease:"back.out(2.2)"}, 79.483);
+  tl.to("#st23_0 .st-inner", {opacity:0, scale:0.9, duration:0.2, ease:"power2.in"}, 80.783);
+  tl.set("#st23_0", {visibility:"hidden"}, 80.983);
+  tl.set("#st24_0", {visibility:"visible"}, 81.033);
+  tl.fromTo("#st24_0 .st-inner", {opacity:0, scale:0.6, rotation:-6}, {opacity:1, scale:1, rotation:-2, duration:0.35, ease:"back.out(2.2)"}, 81.033);
+  tl.to("#st24_0 .st-inner", {opacity:0, scale:0.9, duration:0.2, ease:"power2.in"}, 81.483);
+  tl.set("#st24_0", {visibility:"hidden"}, 81.683);
+  tl.set("#st26_0", {visibility:"visible"}, 88.750);
+  tl.fromTo("#st26_0 .st-inner", {opacity:0, scale:0.6, rotation:-6}, {opacity:1, scale:1, rotation:-2, duration:0.35, ease:"back.out(2.2)"}, 88.750);
+  tl.to("#st26_0 .st-inner", {opacity:0, scale:0.9, duration:0.2, ease:"power2.in"}, 90.650);
+  tl.set("#st26_0", {visibility:"hidden"}, 90.850);
+  tl.set("#lt27", {visibility:"visible"}, 91.183);
+  tl.fromTo("#lt27 .lt-bar", {scaleY:0}, {scaleY:1, duration:0.25, ease:"power3.out"}, 91.183);
+  tl.fromTo("#lt27 .lt-body", {opacity:0, x:-30}, {opacity:1, x:0, duration:0.35, ease:"power3.out"}, 91.263);
+  tl.to("#lt27", {opacity:0, duration:0.25, ease:"power2.in"}, 93.933);
+  tl.set("#lt27", {visibility:"hidden"}, 94.183);
+  tl.set("#st27_0", {visibility:"visible"}, 94.633);
+  tl.fromTo("#st27_0 .st-inner", {opacity:0, scale:0.6, rotation:-6}, {opacity:1, scale:1, rotation:-2, duration:0.35, ease:"back.out(2.2)"}, 94.633);
+  tl.to("#st27_0 .st-inner", {opacity:0, scale:0.9, duration:0.2, ease:"power2.in"}, 97.233);
+  tl.set("#st27_0", {visibility:"hidden"}, 97.433);
+  tl.set("#st27_1", {visibility:"visible"}, 98.033);
+  tl.fromTo("#st27_1 .st-inner", {opacity:0, scale:0.6, rotation:-6}, {opacity:1, scale:1, rotation:-2, duration:0.35, ease:"back.out(2.2)"}, 98.033);
+  tl.to("#st27_1 .st-inner", {opacity:0, scale:0.9, duration:0.2, ease:"power2.in"}, 99.633);
+  tl.set("#st27_1", {visibility:"hidden"}, 99.833);
+  tl.set("#st28_0", {visibility:"visible"}, 101.483);
+  tl.fromTo("#st28_0 .st-inner", {opacity:0, scale:0.6, rotation:-6}, {opacity:1, scale:1, rotation:-2, duration:0.35, ease:"back.out(2.2)"}, 101.483);
+  tl.to("#st28_0 .st-inner", {opacity:0, scale:0.9, duration:0.2, ease:"power2.in"}, 102.283);
+  tl.set("#st28_0", {visibility:"hidden"}, 102.483);
+  tl.set("#lt29", {visibility:"visible"}, 102.783);
+  tl.fromTo("#lt29 .lt-bar", {scaleY:0}, {scaleY:1, duration:0.25, ease:"power3.out"}, 102.783);
+  tl.fromTo("#lt29 .lt-body", {opacity:0, x:-30}, {opacity:1, x:0, duration:0.35, ease:"power3.out"}, 102.863);
+  tl.to("#lt29", {opacity:0, duration:0.25, ease:"power2.in"}, 105.133);
+  tl.set("#lt29", {visibility:"hidden"}, 105.383);
+  tl.set("#st31_0", {visibility:"visible"}, 107.433);
+  tl.fromTo("#st31_0 .st-inner", {opacity:0, scale:0.6, rotation:-6}, {opacity:1, scale:1, rotation:-2, duration:0.35, ease:"back.out(2.2)"}, 107.433);
+  tl.to("#st31_0 .st-inner", {opacity:0, scale:0.9, duration:0.2, ease:"power2.in"}, 108.933);
+  tl.set("#st31_0", {visibility:"hidden"}, 109.133);
+  tl.set("#st31_1", {visibility:"visible"}, 109.233);
+  tl.fromTo("#st31_1 .st-inner", {opacity:0, scale:0.6, rotation:-6}, {opacity:1, scale:1, rotation:-2, duration:0.35, ease:"back.out(2.2)"}, 109.233);
+  tl.to("#st31_1 .st-inner", {opacity:0, scale:0.9, duration:0.2, ease:"power2.in"}, 110.933);
+  tl.set("#st31_1", {visibility:"hidden"}, 111.133);
+  tl.set("#outro", {visibility:"visible"}, 111.133);
+  tl.fromTo("#outro", {opacity:0}, {opacity:1, duration:0.3}, 111.133);
+  tl.fromTo("#outro-l1", {opacity:0, y:30}, {opacity:1, y:0, duration:0.35, ease:"power3.out"}, 111.23299999999999);
+  tl.fromTo("#outro-l2", {opacity:0, y:30, scale:0.9}, {opacity:1, y:0, scale:1, duration:0.4, ease:"back.out(2)"}, 111.48299999999999);
+  tl.fromTo("#outro-l3", {opacity:0, y:20}, {opacity:1, y:0, duration:0.35, ease:"power3.out"}, 111.93299999999999);
+  tl.set({}, {}, 114.933);
+  window.__timelines["graphics"] = tl;
+  </script>
+</template>
