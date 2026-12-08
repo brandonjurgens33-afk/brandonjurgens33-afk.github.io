@@ -1,0 +1,54 @@
+<template>
+  <style>
+#root{position:absolute;inset:0;font-family:"Inter",sans-serif;color:#f5f1e7}
+.card{position:absolute;left:120px;width:768px;background:rgba(18,6,7,.86);border-left:12px solid #d00000;border-radius:16px;padding:30px 36px 34px}
+.kicker{display:inline-block;font-family:"Oswald",sans-serif;font-weight:700;font-size:30px;letter-spacing:.14em;text-transform:uppercase;background:#d00000;color:#f5f1e7;padding:6px 16px 7px;border-radius:6px}
+.big{font-family:"Oswald",sans-serif;font-weight:700;text-transform:uppercase;font-size:88px;line-height:1.02;margin-top:18px;color:#f5f1e7}
+.sub{font-weight:700;font-size:36px;line-height:1.25;margin-top:16px;color:#f5f1e7}
+.sub em{font-style:normal;color:#ff4d4d}
+.bg{position:absolute;inset:0;background:radial-gradient(120% 70% at 50% 18%,#5a0d10 0%,#1a0708 55%,#0d0405 100%)}
+.grid{position:absolute;inset:0;background-image:linear-gradient(rgba(245,241,231,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(245,241,231,.05) 1px,transparent 1px);background-size:60px 60px}
+
+#dm-a{top:300px}
+#dm-south{top:300px}
+#dm-bar{top:300px}
+.track{position:relative;height:34px;margin-top:34px;background:rgba(245,241,231,.14);border-radius:17px;overflow:visible}
+.prog{position:absolute;left:0;top:0;height:34px;width:100%;background:#d00000;border-radius:17px;transform-origin:left center}
+.tick{position:absolute;top:-14px;width:6px;height:62px;background:#f5f1e7;border-radius:3px;left:4%}
+.ends{display:flex;justify-content:space-between;margin-top:16px;font-family:"Oswald",sans-serif;font-weight:700;font-size:32px;text-transform:uppercase}
+.today{margin-top:14px;font-weight:700;font-size:28px;color:rgba(245,241,231,.85)}
+</style>
+  <div id="root" data-composition-id="demo" data-width="1080" data-height="1920">
+    <div id="dm-a" class="card">
+      <div class="kicker">Officially started</div>
+      <div class="big" style="font-size:112px">Dec 4, 2026</div>
+      <div class="sub">Demolition of the <em>South</em> &amp; <em>West</em> stadium sections</div>
+    </div>
+    <div id="dm-south" class="card">
+      <div class="kicker">Right now</div>
+      <div class="big" style="font-size:72px">Mostly the south end</div>
+    </div>
+    <div id="dm-bar" class="card">
+      <div class="kicker">Demolition window</div>
+      <div class="big"><span id="dm-n">0</span> days</div>
+      <div class="track"><div id="dm-prog" class="prog"></div><div id="dm-tick" class="tick"></div></div>
+      <div class="ends"><span>Dec 4</span><span>~Feb 2, 2027</span></div>
+      <div id="dm-today" class="today">▲ Filmed Dec 7 — about day 3</div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#dm-a", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, 0.25);
+    tl.to("#dm-a", { opacity: 0, y: -20, duration: 0.3, ease: "power2.in" }, 7);
+    tl.fromTo("#dm-south", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, 7.6);
+    tl.to("#dm-south", { opacity: 0, y: -20, duration: 0.3, ease: "power2.in" }, 11.6);
+    tl.fromTo("#dm-bar", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, 12);
+    const dmN = { v: 0 };
+    tl.fromTo(dmN, { v: 0 }, { v: 60, duration: 1.6, ease: "power2.out", onUpdate: () => { document.querySelector("#dm-n").textContent = Math.round(dmN.v); } }, 12.4);
+    tl.fromTo("#dm-prog", { scaleX: 0 }, { scaleX: 1, duration: 1.6, ease: "power2.out" }, 12.4);
+    tl.fromTo("#dm-tick", { opacity: 0, scale: 0.85 }, { opacity: 1, scale: 1, duration: 0.35, ease: "back.out(2)" }, 14.2);
+    tl.fromTo("#dm-today", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.4, ease: "power2.out" }, 14.4);
+    tl.to("#dm-bar", { opacity: 0, y: -20, duration: 0.3, ease: "power2.in" }, 16);
+    window.__timelines["demo"] = tl;
+  </script>
+</template>

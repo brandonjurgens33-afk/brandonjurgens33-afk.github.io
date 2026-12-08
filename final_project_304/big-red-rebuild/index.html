@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      :root {
+        --scarlet: #d00000;
+        --cream: #f5f1e7;
+        --night: #120607;
+        --font-display: "Oswald", sans-serif;
+        --font-body: "Inter", sans-serif;
+      }
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background: var(--night);
+      }
+      #root {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        font-family: var(--font-body);
+      }
+      #talkwrap {
+        position: absolute;
+        inset: 0;
+        transform-origin: 50% 42%;
+      }
+      .full {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 1080px;
+        height: 1920px;
+        object-fit: cover;
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-duration="119.6"
+      data-width="1080"
+      data-height="1920"
+    >
+      <!-- A-roll: Brandon talking (pauses and an aside trimmed out). Its audio is the whole soundtrack. -->
+      <div id="talkwrap">
+        <video
+          id="talk"
+          class="clip full"
+          src="assets/talk/talk_edit.mp4"
+          data-start="0"
+          data-duration="114.53"
+          data-track-index="0"
+          data-has-audio="true"
+          playsinline
+          style="z-index: 1"
+        ></video>
+      </div>
+
+      <!-- B-roll, cut on the sentence -->
+      <video id="br-open" class="clip full" src="assets/broll/b4.mp4" data-start="0" data-duration="7.65" data-media-start="0.4" data-track-index="1" muted playsinline style="z-index: 2"></video>
+      <video id="br-stadium" class="clip full" src="assets/broll/b1.mp4" data-start="16" data-duration="9.45" data-media-start="0.3" data-track-index="1" muted playsinline style="z-index: 2"></video>
+      <video id="br-tower" class="clip full" src="assets/broll/b6.mp4" data-start="25.45" data-duration="8.7" data-media-start="1.5" data-track-index="1" muted playsinline style="z-index: 2"></video>
+      <video id="br-claw" class="clip full" src="assets/broll/b5.mp4" data-start="51" data-duration="7.4" data-media-start="0" data-track-index="1" muted playsinline style="z-index: 2"></video>
+      <video id="br-south" class="clip full" src="assets/broll/b2.mp4" data-start="58.4" data-duration="9" data-media-start="0.4" data-track-index="1" muted playsinline style="z-index: 2"></video>
+      <video id="br-dust" class="clip full" src="assets/broll/b3.mp4" data-start="67.4" data-duration="3.9" data-media-start="0.1" data-track-index="1" muted playsinline style="z-index: 2"></video>
+      <video id="br-finish" class="clip full" src="assets/broll/b4.mp4" data-start="108.2" data-duration="6.4" data-media-start="8.8" data-track-index="1" muted playsinline style="z-index: 2"></video>
+
+      <!-- Graphics -->
+      <div id="intro" data-composition-id="intro" data-composition-src="compositions/intro.html" data-start="0" data-duration="7.65" data-track-index="2" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index: 5"></div>
+      <div id="part2" data-composition-id="part2" data-composition-src="compositions/part2.html" data-start="7.65" data-duration="8.35" data-track-index="2" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index: 5"></div>
+      <div id="recap" data-composition-id="recap" data-composition-src="compositions/recap.html" data-start="16" data-duration="18.15" data-track-index="2" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index: 5"></div>
+      <div id="premier" data-composition-id="premier" data-composition-src="compositions/premier.html" data-start="34.15" data-duration="5.85" data-track-index="2" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index: 5"></div>
+      <div id="tl1" data-composition-id="tl1" data-composition-src="compositions/tl1.html" data-start="40" data-duration="11" data-track-index="2" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index: 5"></div>
+      <div id="demo" data-composition-id="demo" data-composition-src="compositions/demo.html" data-start="51" data-duration="16.4" data-track-index="2" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index: 5"></div>
+      <div id="march" data-composition-id="march" data-composition-src="compositions/march.html" data-start="67.4" data-duration="3.9" data-track-index="2" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index: 5"></div>
+      <div id="tl2" data-composition-id="tl2" data-composition-src="compositions/tl2.html" data-start="71.3" data-duration="6.4" data-track-index="2" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index: 5"></div>
+      <div id="seats27" data-composition-id="seats27" data-composition-src="compositions/seats27.html" data-start="77.7" data-duration="12.2" data-track-index="2" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index: 5"></div>
+      <div id="half" data-composition-id="half" data-composition-src="compositions/half.html" data-start="89.9" data-duration="9.6" data-track-index="2" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index: 5"></div>
+      <div id="seats28" data-composition-id="seats28" data-composition-src="compositions/seats28.html" data-start="99.5" data-duration="8.7" data-track-index="2" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index: 5"></div>
+      <div id="done28" data-composition-id="done28" data-composition-src="compositions/done28.html" data-start="108.2" data-duration="6.4" data-track-index="2" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index: 5"></div>
+      <div id="outro" data-composition-id="outro" data-composition-src="compositions/outro.html" data-start="114.6" data-duration="5" data-track-index="2" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index: 5"></div>
+
+      <!-- Captions for the whole talk -->
+      <div id="captions" data-composition-id="captions" data-composition-src="compositions/captions.html" data-start="0" data-duration="114.53" data-track-index="3" data-track-kind="captions" data-width="1080" data-height="1920" style="z-index: 8"></div>
+    </div>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      // Slow push-ins on the talking shots, a tighter frame on the emphasis beats.
+      tl.fromTo("#talkwrap", { scale: 1 }, { scale: 1.05, duration: 8.35, ease: "none" }, 7.65);
+      tl.fromTo("#talkwrap", { scale: 1.14 }, { scale: 1.18, duration: 5.85, ease: "none", immediateRender: false }, 34.15);
+      tl.fromTo("#talkwrap", { scale: 1 }, { scale: 1.06, duration: 12.2, ease: "none", immediateRender: false }, 77.7);
+      tl.fromTo("#talkwrap", { scale: 1.12 }, { scale: 1.17, duration: 8.7, ease: "none", immediateRender: false }, 99.5);
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>

@@ -1,0 +1,11 @@
+# Raw phone footage and the full-quality master are too large for GitHub (100 MB limit)
+/20261207_*.mp4
+/Big_Red_Rebuild_Timeline.mp4
+
+# Video project: converted media and local caches
+big-red-rebuild/assets/
+big-red-rebuild/.hyperframes/
+big-red-rebuild/.thumbnails/
+big-red-rebuild/.transcode-cache/
+big-red-rebuild/.waveform-cache/
+big-red-rebuild/renders/

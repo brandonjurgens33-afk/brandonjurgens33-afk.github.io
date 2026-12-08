@@ -1,0 +1,24 @@
+<template>
+  <style>
+#root{position:absolute;inset:0;font-family:"Inter",sans-serif;color:#f5f1e7}
+.card{position:absolute;left:120px;width:768px;background:rgba(18,6,7,.86);border-left:12px solid #d00000;border-radius:16px;padding:30px 36px 34px}
+.kicker{display:inline-block;font-family:"Oswald",sans-serif;font-weight:700;font-size:30px;letter-spacing:.14em;text-transform:uppercase;background:#d00000;color:#f5f1e7;padding:6px 16px 7px;border-radius:6px}
+.big{font-family:"Oswald",sans-serif;font-weight:700;text-transform:uppercase;font-size:88px;line-height:1.02;margin-top:18px;color:#f5f1e7}
+.sub{font-weight:700;font-size:36px;line-height:1.25;margin-top:16px;color:#f5f1e7}
+.sub em{font-style:normal;color:#ff4d4d}
+.bg{position:absolute;inset:0;background:radial-gradient(120% 70% at 50% 18%,#5a0d10 0%,#1a0708 55%,#0d0405 100%)}
+.grid{position:absolute;inset:0;background-image:linear-gradient(rgba(245,241,231,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(245,241,231,.05) 1px,transparent 1px);background-size:60px 60px}
+#pr-card{top:300px}</style>
+  <div id="root" data-composition-id="premier" data-width="1080" data-height="1920">
+    <div id="pr-card" class="card">
+      <div class="kicker">The ambition</div>
+      <div class="big" style="font-size:66px">“A premier stadium in college football”</div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#pr-card", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, 0.2);
+    tl.to("#pr-card", { opacity: 0, y: -20, duration: 0.3, ease: "power2.in" }, 5.5);
+    window.__timelines["premier"] = tl;
+  </script>
+</template>
